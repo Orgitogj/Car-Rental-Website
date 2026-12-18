@@ -99,10 +99,10 @@ venv\Scripts\activate          # Windows
 source venv/bin/activate       # macOS / Linux
 ```
 
-Install the dependencies. `requirements.txt` in this repository is currently empty, so install the packages directly:
+Install the dependencies:
 
 ```bash
-pip install "Django>=6.0" psycopg2-binary Pillow openpyxl python-dotenv
+pip install -r requirements.txt
 ```
 
 Create a `.env` file in the project root (see [Configuration](#configuration)), create an empty PostgreSQL database matching `DB_NAME`, then:
@@ -260,7 +260,6 @@ python manage.py trans_compile    # write the .mo files Django reads
 - No customer account dashboard: a registered customer's bookings are not linked to their login; bookings are retrieved by reference and name.
 - Images and documents live in PostgreSQL rather than object storage, which is simple but does not scale to very large media volumes.
 - PostgreSQL is required; there is no SQLite fallback.
-- `requirements.txt` is currently empty; dependencies are listed above.
 
 ## How to Review
 
